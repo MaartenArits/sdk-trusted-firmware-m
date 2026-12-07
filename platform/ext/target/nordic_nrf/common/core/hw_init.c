@@ -72,9 +72,10 @@ static void nrf_cleanup_clock(void)
  */
 static void hw_init_nrf_peripherals(void)
 {
-#if defined(NRF_RTC0)
-    nrf_cleanup_rtc(NRF_RTC0);
-#endif
+    /* Rusty Tracker: RTC0 is the monotonic clock. B0 restarts it at reset and
+     * MCUboot leaves it running; stopping it here would freeze it until the
+     * rtc_wdt late init. Its interrupts and events are still off.
+     */
 #if defined(NRF_RTC1)
     nrf_cleanup_rtc(NRF_RTC1);
 #endif
